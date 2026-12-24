@@ -308,4 +308,201 @@ Teni insandan öte,
 kudretten bahşedilmiş bir mühür;
 bir kez gördüğünde başka hiçbir yüzün silemediği.
 Öyle sıradan kokmazdı;
-bir bahar rüzgârı
+bir bahar rüzgârı  gibi,
+bir yanı serin,
+bir yanı sığınmak istediğin sıcak bir iklim taşırdı üzerinde.
+Yaklaştıkça insanın nefesini genişleten,
+uzaklaştıkça yokluğu hemen hissedilen
+bir iz bırakırdı havada.
+Zaman öyle hızlı akmazdı o zaman;
+yelkovan hep ağırdan yürürdü ona.
+Sanki bir dakika daha kalsın diye
+bütün saatler sözleşmiş gibi dururdu.
+Mevsimler şimdilerde olduğu gibi esip gürlemezdi;
+kış ağır ağır inerdi gökyüzüne,
+bahar acele etmeden ısıtırdı insanın üşüyen yanını.
+Çiçeklerin bir rengi, bir kokusu vardı aşina olmadığınız;
+sabah çiyini üstünde tutar,
+rüzgâr değmeden bile sokağın bütün havasını değiştirirdi.
+Her iki kelimenin başından belli olurdu
+cümlenin ona çıkacağı;
+başka bir şeyden söz açsam bile
+sesim dönüp dolaşıp yine onun adına varırdı.
+Bir sesi vardı,
+binlerce farklı mırıltıdan seçilirdi;
+rüzgârın uğultusuna da karışsa,
+yağmurun tıkırtısına da saklansa
+kulak hemen kendi aşina tınısını bulurdu.
+Akşam bir başka olurdu mesela;
+gökyüzü aceleyle kararmaz,
+günün son ışığı pencere camlarında biraz daha oyalanırdı. onunla her saniye, vadedilmiş cennetin kanıtıdır.
+Bir ömür beklemeye değer olanı bir kez yaşamışım;
+geriye kalan ne varsa bundan sonra
+sadece fazlasıdır.
+Evet… ve fazlasını istiyorum.
+İlk kez sevildim ve anlaşıldım,
+bir anne şefkatiyle uyutuldum.
+Aldatılmadım, yalan söylenmedi.
+İlk kez saklanmadan nefes aldım yanında,
+ilk kez kırılmadan sustum,
+korkmadan kapattım gözlerimi.
+Ne eksik sayıldım ne de yarım bırakıldım.</div>
+        <div class="nav-bar"><button class="btn btn-outline" type="button" onclick="goToPage(2)">← Geri</button><button class="btn" type="button" onclick="goToPage(4)">4. Sayfaya Geç 🕶️</button></div>
+      </div>
+    </section>
+
+    <section id="page-4" class="page">
+      <div class="card">
+        <div class="page-header-strip"><span class="step-badge">4 / 5 • Sürprizden Önce</span><span class="mini-love">♥ Dikkat Nisa ♥</span></div>
+        <div id="warningStage" class="warning-stage">
+          <h2 class="teaser-title">Gülüşüyle dünyayı güzelleştiren o en özel kadını görmeye hazır mısın? Unutma, sana gülmek çok yakışıyor.</h2>
+          <div class="warning-box">⚠️ Dikkat: Güzel kız uyarısı! Gözlerinizin kamaşmaması için lütfen gözlüklerinizi takın.</div>
+          <button class="btn" type="button" onclick="goToPage(5)">Hazırım, Sürprizi Aç ✨</button>
+        </div>
+        <div class="nav-bar"><button class="btn btn-outline" type="button" onclick="goToPage(3)">← Şiire Dön</button></div>
+      </div>
+    </section>
+
+    <section id="page-5" class="page">
+      <div class="card">
+        <div class="page-header-strip"><span class="step-badge">5 / 5 • Sürpriz &amp; Anılar</span><span class="mini-love">♥ Nisa ♥ 24.12 ♥</span></div>
+        <div class="final-photo-wrap"><img class="final-photo" src="guldugu.jpg" alt="Nisa gülerken" onerror="this.parentNode.hidden=true"></div>
+        <h2 class="gallery-title">Güldüğün ve dünyayı güzelleştirdiğin anılar</h2>
+        <p class="gallery-sub">Herhangi bir fotoğrafa dokunarak büyütebilirsin.</p>
+        <div id="gallery" class="gallery-grid"></div>
+        <div class="nav-bar">
+          <button class="btn btn-outline" type="button" onclick="goToPage(4)">← Geri</button>
+          <button class="btn" type="button" onclick="launchConfetti(220)">🎉 Tekrar Konfeti Patlat</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Kapat">×</button>
+    <img id="lightboxImg" alt="">
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+const audio = new Audio();
+audio.loop = true;
+let currentPage = 1, muted = false;
+
+function setMusicButton() {
+  $('musicIcon').textContent = muted ? '🔇' : '🔊';
+  $('musicLabel').textContent = muted ? 'Müziği Aç' : 'Müziği Durdur';
+}
+function playPageAudio(num) {
+  audio.pause();
+  audio.src = 'sarki' + num + '.mp3';
+  audio.currentTime = 0;
+  if (!muted) audio.play().catch(() => { if (audio.paused) { muted = true; setMusicButton(); } });
+}
+function toggleMusic() {
+  muted = !muted;
+  if (muted) audio.pause(); else audio.play().catch(() => {});
+  setMusicButton();
+}
+function goToPage(n) {
+  currentPage = n;
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + n));
+  $('balloon-layer').classList.toggle('active', n === 1 || n === 5);
+  window.scrollTo(0, 0);
+  playPageAudio(n);
+  if (n === 5) launchConfetti(220);
+}
+function checkPassword() {
+  if ($('passInput').value.replace(/\D/g, '') === '2412') {
+    $('lockScreen').classList.add('hidden');
+    $('app').classList.add('active');
+    $('musicBtn').style.display = 'flex';
+    goToPage(1);
+  } else {
+    $('errorMsg').textContent = 'Şifre eşleşmedi prenses, tekrar dene ♥';
+    const c = $('lockCard');
+    c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+  }
+}
+function mountMascots() {
+  const svg = '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffd9e6"/><path d="M32 49C10 34 18 16 32 27C46 16 54 34 32 49Z" fill="#d97a96"/></svg>';
+  document.querySelectorAll('[data-mascot]').forEach(slot => {
+    const img = new Image();
+    img.alt = '';
+    img.onerror = () => { slot.innerHTML = svg; };
+    img.src = 'karakter.png';
+    slot.appendChild(img);
+  });
+}
+function createHearts() {
+  for (let i = 0; i < 14; i++) {
+    const h = document.createElement('span');
+    h.className = 'floating-heart'; h.textContent = '♥';
+    h.style.left = Math.random() * 100 + '%';
+    h.style.setProperty('--dur', 9 + Math.random() * 6 + 's');
+    h.style.setProperty('--delay', Math.random() * 8 + 's');
+    $('heart-layer').appendChild(h);
+  }
+}
+function createBalloons() {
+  const colors = ['#ff8fab', '#f7dfa8', '#d97a96', '#ffc2d1'];
+  for (let i = 0; i < 10; i++) {
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = Math.random() * 90 + '%';
+    b.style.setProperty('--color', colors[i % colors.length]);
+    b.style.setProperty('--duration', 8 + Math.random() * 5 + 's');
+    b.style.setProperty('--delay', Math.random() * 6 + 's');
+    $('balloon-layer').appendChild(b);
+  }
+}
+const canvas = $('confetti-canvas'), ctx = canvas.getContext('2d');
+let pieces = [], running = false;
+function syncConfettiSize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+function launchConfetti(count) {
+  const colors = ['#ff758f', '#e6b873', '#d97a96', '#fff', '#9e4260'];
+  for (let i = 0; i < count; i++) pieces.push({
+    x: Math.random() * canvas.width, y: -Math.random() * canvas.height * .5,
+    vx: Math.random() * 2 - 1, vy: 2 + Math.random() * 4,
+    s: 5 + Math.random() * 6, c: colors[i % colors.length]
+  });
+  if (!running) { running = true; drawConfetti(); }
+}
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pieces = pieces.filter(p => p.y < canvas.height + 20);
+  for (const p of pieces) {
+    p.x += p.vx; p.y += p.vy;
+    ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * .6);
+  }
+  if (pieces.length) requestAnimationFrame(drawConfetti); else running = false;
+}
+function closeLightbox() { $('lightbox').classList.remove('open'); }
+
+for (let i = 1; i <= 9; i++) {
+  const item = document.createElement('div');
+  item.className = 'gallery-item';
+  const img = document.createElement('img');
+  img.src = 'ani' + i + '.jpg'; img.alt = 'Anı ' + i;
+  img.onerror = () => {
+    // dosya adı büyük harfle yüklenmişse (Ani4.jpg) onu dene
+    img.onerror = () => { item.hidden = true; };
+    img.src = 'Ani' + i + '.jpg';
+  };
+  item.onclick = () => { $('lightboxImg').src = img.src; $('lightbox').classList.add('open'); };
+  item.appendChild(img);
+  $('gallery').appendChild(item);
+}
+const bg = new Image();
+bg.onload = () => { $('warningStage').style.backgroundImage = 'url(uyari.jpg)'; $('warningStage').classList.add('has-bg'); };
+bg.src = 'uyari.jpg';
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+addEventListener('resize', syncConfettiSize);
+syncConfettiSize();
+mountMascots();
+createHearts();
+createBalloons();
+console.log(typeof checkPassword === 'function', document.querySelectorAll('.page').length === 5);
+</script>
+</body>
+</html>
