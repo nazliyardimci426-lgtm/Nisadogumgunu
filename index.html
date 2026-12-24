@@ -143,16 +143,21 @@
       background: rgba(255, 255, 255, 0.82); border: 1px dashed var(--border);
       border-radius: 12px; padding: 6px 10px;
     }
-    .pin-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
-    .pin-box {
-      width: 54px; height: 60px; border-radius: 18px;
-      border: 2px solid rgba(184, 132, 70, 0.7); background: #fff;
-      color: var(--rose-deep); font-family: 'Playfair Display', serif;
-      font-size: 1.7rem; font-weight: 700; text-align: center; outline: none;
-    }
-    .pin-box.filled { border-color: var(--rose-main); background: #fff5f8; }
 
-    /* Dokunmatik Sayı Tuş Takımı */
+    /* Kutusuz Şifre Göstergesi */
+    .pin-dots {
+      display: flex; justify-content: center; align-items: center; gap: 14px;
+      margin: 12px 0 16px; min-height: 36px;
+    }
+    .pin-dot {
+      width: 28px; height: 28px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700;
+      color: var(--rose-deep); border-bottom: 2.5px solid rgba(184, 132, 70, 0.75);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .pin-dot.filled { transform: translateY(-2px); color: #b5174d; border-bottom-color: var(--rose-main); }
+
     .keypad {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
       max-width: 270px; margin: 0 auto 10px;
@@ -252,7 +257,6 @@
       .sparkle-row { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .mascot-slot { --m-size: 54px; }
-      .pin-box { width: 52px; height: 56px; font-size: 1.5rem; }
     }
   </style>
 </head>
@@ -279,13 +283,13 @@
       <h1>Özel Gün Kapısı</h1>
       <div class="lock-notes">
         <span>💗 Bu kapı yalnızca Nisa'nın en özel gününü bilenlere açılır.</span>
-        <span>🎀 Tuşlara basarak veya klavyeden 2412 gir.</span>
+        <span>🎀 Tuşlara basarak 2412 gir.</span>
       </div>
-      <div class="pin-row" id="pinRow">
-        <input class="pin-box" type="text" inputmode="none" readonly maxlength="1" aria-label="1. rakam" />
-        <input class="pin-box" type="text" inputmode="none" readonly maxlength="1" aria-label="2. rakam" />
-        <input class="pin-box" type="text" inputmode="none" readonly maxlength="1" aria-label="3. rakam" />
-        <input class="pin-box" type="text" inputmode="none" readonly maxlength="1" aria-label="4. rakam" />
+      <div class="pin-dots" id="pinDots" aria-label="Girilen şifre">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
       </div>
       <div class="keypad" id="keypad">
         <button class="key-btn" type="button" onclick="pressDigit('1')">1</button>
@@ -330,4 +334,11 @@
         <div class="sparkle-row">
           <div class="sparkle-box">🎀 Zarafet & Işıltı</div>
           <div class="sparkle-box">💗 Nisa ♥ 24.12</div>
-          <div class="sparkle-box">🎈 Sons
+          <div class="sparkle-box">🎈 Sonsuz Mutluluk</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-2" class="page">
+      <div class="card">
+        <div class="page-header-s
