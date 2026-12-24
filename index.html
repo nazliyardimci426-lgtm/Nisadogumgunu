@@ -12,7 +12,7 @@
       --bg-top: #ffeaf1;
       --bg-mid: #f7cad9;
       --bg-bot: #edd0db;
-      --card-bg: rgba(255, 250, 252, 0.9);
+      --card-bg: rgba(255, 250, 252, 0.92);
       --rose-deep: #9e4260;
       --rose-main: #d97a96;
       --gold: #b88446;
@@ -38,12 +38,12 @@
     .edge-ribbon {
       position: fixed; left: 0; right: 0; z-index: 60;
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      background: rgba(255, 244, 248, 0.94); backdrop-filter: blur(10px);
+      background: rgba(255, 244, 248, 0.95); backdrop-filter: blur(10px);
       color: var(--rose-deep); font-family: 'Playfair Display', serif; font-weight: 700;
       letter-spacing: 1px; pointer-events: none;
     }
-    .edge-ribbon.top { top: 0; height: 40px; border-bottom: 1.5px solid var(--border); font-size: 0.9rem; }
-    .edge-ribbon.bottom { bottom: 0; height: 42px; border-top: 1.5px solid var(--border); font-size: 0.84rem; }
+    .edge-ribbon.top { top: 0; height: 40px; border-bottom: 1.5px solid var(--border); font-size: 0.88rem; }
+    .edge-ribbon.bottom { bottom: 0; height: 42px; border-top: 1.5px solid var(--border); font-size: 0.82rem; }
 
     #heart-layer { position: fixed; inset: 40px 0 42px; pointer-events: none; overflow: hidden; z-index: 2; }
     .floating-heart {
@@ -59,11 +59,11 @@
     }
 
     .mascot-slot {
-      position: fixed; pointer-events: none; z-index: 4; width: var(--m-size, 84px);
+      position: fixed; pointer-events: none; z-index: 4; width: var(--m-size, 76px);
       filter: drop-shadow(0 10px 18px rgba(158, 66, 96, 0.22));
       animation: mascotBob var(--m-dur, 4.2s) ease-in-out var(--m-delay, 0s) infinite;
     }
-    .mascot-slot.lock-only { z-index: 66; }
+    .mascot-slot.lock-only { z-index: 62; }
     .mascot-slot svg, .mascot-slot img { width: 100%; height: auto; display: block; border-radius: 22px; }
     @keyframes mascotBob {
       0%, 100% { transform: translateY(0) rotate(var(--m-rot, 0deg)); }
@@ -108,7 +108,7 @@
 
     .lock-screen {
       position: fixed; inset: 40px 0 42px; display: flex; align-items: center; justify-content: center;
-      padding: 18px; z-index: 65;
+      padding: 14px; z-index: 65; overflow-y: auto;
       background:
         radial-gradient(circle at 20% 20%, rgba(255,255,255,0.85), transparent 40%),
         radial-gradient(circle at 80% 80%, rgba(247,223,168,0.65), transparent 45%),
@@ -117,11 +117,11 @@
     }
     .lock-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .lock-card {
-      position: relative; z-index: 70; width: 100%; max-width: 470px;
-      background: linear-gradient(165deg, rgba(255,252,254,0.97), rgba(255,235,242,0.95));
+      position: relative; z-index: 70; width: 100%; max-width: 430px; margin: auto;
+      background: linear-gradient(165deg, rgba(255,252,254,0.98), rgba(255,235,242,0.96));
       border: 3px solid #fff; outline: 2px solid rgba(184, 132, 70, 0.65);
-      border-radius: 36px; padding: 34px 24px 28px; text-align: center;
-      box-shadow: 0 28px 70px rgba(158, 66, 96, 0.28), 0 0 0 6px rgba(255, 255, 255, 0.35);
+      border-radius: 34px; padding: 24px 20px 22px; text-align: center;
+      box-shadow: 0 28px 70px rgba(158, 66, 96, 0.28);
     }
     .lock-card.shake { animation: shakeCard 0.42s ease; }
     @keyframes shakeCard {
@@ -130,30 +130,43 @@
       75% { transform: translateX(10px); }
     }
     .crown-banner {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px;
       background: linear-gradient(135deg, #fff5d6, #ffd9e6); border: 1.5px solid rgba(184, 132, 70, 0.55);
-      color: var(--rose-deep); font-size: 0.82rem; font-weight: 800; margin-bottom: 12px;
+      color: var(--rose-deep); font-size: 0.78rem; font-weight: 800; margin-bottom: 8px;
     }
-    .lock-card h1 { font-family: 'Playfair Display', serif; font-size: 2.1rem; color: var(--rose-deep); margin-bottom: 8px; }
+    .lock-card h1 { font-family: 'Playfair Display', serif; font-size: 1.85rem; color: var(--rose-deep); margin-bottom: 6px; }
     .lock-notes {
-      display: flex; flex-direction: column; gap: 6px; margin: 12px 0 20px;
-      font-size: 0.9rem; color: var(--text-soft); font-weight: 600;
+      display: flex; flex-direction: column; gap: 5px; margin: 8px 0 14px;
+      font-size: 0.84rem; color: var(--text-soft); font-weight: 600;
     }
     .lock-notes span {
-      background: rgba(255, 255, 255, 0.78); border: 1px dashed var(--border);
-      border-radius: 14px; padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.82); border: 1px dashed var(--border);
+      border-radius: 12px; padding: 6px 10px;
     }
-    .pin-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .pin-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; }
     .pin-box {
-      width: 58px; height: 66px; border-radius: 20px;
-      border: 2px solid rgba(184, 132, 70, 0.65); background: #fff;
+      width: 54px; height: 60px; border-radius: 18px;
+      border: 2px solid rgba(184, 132, 70, 0.7); background: #fff;
       color: var(--rose-deep); font-family: 'Playfair Display', serif;
-      font-size: 1.8rem; font-weight: 700; text-align: center; outline: none;
-      box-shadow: inset 0 3px 10px rgba(217, 122, 150, 0.14);
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      font-size: 1.7rem; font-weight: 700; text-align: center; outline: none;
     }
-    .pin-box:focus { border-color: var(--rose-main); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(217, 122, 150, 0.25); }
-    .error-msg { color: #b5174d; font-size: 0.9rem; min-height: 22px; margin-top: 10px; font-weight: 700; }
+    .pin-box.filled { border-color: var(--rose-main); background: #fff5f8; }
+
+    /* Dokunmatik Sayı Tuş Takımı */
+    .keypad {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      max-width: 270px; margin: 0 auto 10px;
+    }
+    .key-btn {
+      height: 48px; border-radius: 16px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--rose-deep); font-size: 1.15rem; font-weight: 800;
+      cursor: pointer; box-shadow: 0 4px 10px rgba(158, 66, 96, 0.1);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .key-btn:active { transform: scale(0.94); background: #ffe4ed; }
+    .key-btn.action { font-size: 0.9rem; background: #fff0f5; }
+    .key-btn.ok { background: linear-gradient(135deg, #ff758f, #e6b873); color: #fff; border: none; }
+    .error-msg { color: #b5174d; font-size: 0.86rem; min-height: 20px; margin-top: 4px; font-weight: 700; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -238,8 +251,8 @@
       .hero-photo-wrap { width: 210px; height: 210px; flex: 0 0 210px; }
       .sparkle-row { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .mascot-slot { --m-size: 62px; }
-      .pin-box { width: 52px; height: 60px; font-size: 1.55rem; }
+      .mascot-slot { --m-size: 54px; }
+      .pin-box { width: 52px; height: 56px; font-size: 1.5rem; }
     }
   </style>
 </head>
@@ -251,10 +264,10 @@
   <div id="balloon-layer"></div>
   <canvas id="confetti-canvas"></canvas>
 
-  <div class="mascot-slot lock-only" style="top:54px; left:14px; --m-rot:-10deg; --m-delay:0s;" data-mascot></div>
-  <div class="mascot-slot lock-only" style="top:54px; right:14px; --m-rot:11deg; --m-delay:0.8s;" data-mascot></div>
-  <div class="mascot-slot lock-only" style="bottom:56px; left:16px; --m-rot:8deg; --m-delay:1.5s;" data-mascot></div>
-  <div class="mascot-slot lock-only" style="bottom:56px; right:16px; --m-rot:-9deg; --m-delay:2.2s;" data-mascot></div>
+  <div class="mascot-slot lock-only" style="top:52px; left:10px; --m-rot:-10deg; --m-delay:0s;" data-mascot></div>
+  <div class="mascot-slot lock-only" style="top:52px; right:10px; --m-rot:11deg; --m-delay:0.8s;" data-mascot></div>
+  <div class="mascot-slot lock-only" style="bottom:52px; left:10px; --m-rot:8deg; --m-delay:1.5s;" data-mascot></div>
+  <div class="mascot-slot lock-only" style="bottom:52px; right:10px; --m-rot:-9deg; --m-delay:2.2s;" data-mascot></div>
 
   <button id="musicBtn" class="music-toggle" onclick="toggleMusic()">
     <span id="musicIcon">🔊</span> <span id="musicLabel">Müziği Durdur</span>
@@ -266,16 +279,28 @@
       <h1>Özel Gün Kapısı</h1>
       <div class="lock-notes">
         <span>💗 Bu kapı yalnızca Nisa'nın en özel gününü bilenlere açılır.</span>
-        <span>🕶️ İçeride aşırı güzellik ve bolca toz pembe ışıltı var.</span>
-        <span>🎀 4 rakamı sırayla gir (2412), kutular kendiliğinden geçer.</span>
+        <span>🎀 Tuşlara basarak veya klavyeden 2412 gir.</span>
       </div>
       <div class="pin-row" id="pinRow">
-        <input class="pin-box" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="1. rakam" />
-        <input class="pin-box" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="2. rakam" />
-        <input class="pin-box" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="3. rakam" />
-        <input class="pin-box" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="4. rakam" />
+        <input class="pin-box" type="text" inputmode="none" readonly maxlength="1" aria-label="1. rakam" />
+        <input class="pin-box" type="text" inputmode="none" readonly maxlength="1" aria-label="2. rakam" />
+        <input class="pin-box" type="text" inputmode="none" readonly maxlength="1" aria-label="3. rakam" />
+        <input class="pin-box" type="text" inputmode="none" readonly maxlength="1" aria-label="4. rakam" />
       </div>
-      <button class="btn" type="button" onclick="checkPassword()">Kapıyı Aç 👑✨</button>
+      <div class="keypad" id="keypad">
+        <button class="key-btn" type="button" onclick="pressDigit('1')">1</button>
+        <button class="key-btn" type="button" onclick="pressDigit('2')">2</button>
+        <button class="key-btn" type="button" onclick="pressDigit('3')">3</button>
+        <button class="key-btn" type="button" onclick="pressDigit('4')">4</button>
+        <button class="key-btn" type="button" onclick="pressDigit('5')">5</button>
+        <button class="key-btn" type="button" onclick="pressDigit('6')">6</button>
+        <button class="key-btn" type="button" onclick="pressDigit('7')">7</button>
+        <button class="key-btn" type="button" onclick="pressDigit('8')">8</button>
+        <button class="key-btn" type="button" onclick="pressDigit('9')">9</button>
+        <button class="key-btn action" type="button" onclick="backspaceDigit()">Sil</button>
+        <button class="key-btn" type="button" onclick="pressDigit('0')">0</button>
+        <button class="key-btn ok" type="button" onclick="checkPassword()">Aç</button>
+      </div>
       <div id="errorMsg" class="error-msg"></div>
     </div>
   </div>
@@ -305,20 +330,4 @@
         <div class="sparkle-row">
           <div class="sparkle-box">🎀 Zarafet & Işıltı</div>
           <div class="sparkle-box">💗 Nisa ♥ 24.12</div>
-          <div class="sparkle-box">🎈 Sonsuz Mutluluk</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="page-2" class="page">
-      <div class="card">
-        <div class="page-header-strip">
-          <span class="step-badge">2 / 5 • Sana Bir Mektup</span>
-          <span class="mini-love">♥ Kalbimden Nisa'ya ♥</span>
-        </div>
-        <div class="letter-text">Zaman geçip her şey değişse de senin yerin hep ayrı kaldı. Geriye dönüp baktığımda yaşadığım hiçbir andan pişman değilim; çünkü ben aradığım hazineyi sende bulmuştum, kalbimdeki tahtın kendisi sendin güzelim.
-Dostum, sırdaşım, yol arkadaşım sendin; beni güzel kalbinde bir çocuk gibi koruyup büyüten de sendin. Sadece bunları bilmek bile kendini ne kadar özel hissettirmeli... Sen her şeye rağmen mükemmel bir kadınsın.
-İyi ki doğdun, iyi ki yollarımız kesişmiş. Bu dünyada var olduğunu bilmek bile bana kalan en güzel his.</div>
-        <div class="note-box">Ruhuma bıraktığın o derin izi sana anlatabilmek için, ölümden yeni hayatlar çalıp gözlerine baka baka milyonlarca şiir fısıldamak isterdim sana... Bilirim ki yine eksik kalır bu şiir sana; ama görmek istersen, 3. sayfada.</div>
-        <div class="nav-bar">
-          <button class="btn btn-outline" onclick="goToPage(1)">← Geri<
+          <div class="sparkle-box">🎈 Sons
