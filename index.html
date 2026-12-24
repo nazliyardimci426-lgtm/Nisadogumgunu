@@ -506,3 +506,42 @@ console.log(typeof checkPassword === 'function', document.querySelectorAll('.pag
 </script>
 </body>
 </html>
+<style>
+.edge-ribbon.top { height: 36px; font-size: .74rem !important; }
+.edge-ribbon.bottom { height: 34px; font-size: .74rem !important; }
+.app { padding: 56px 12px 24px !important; }
+.card { padding: 22px 18px !important; border-radius: 28px !important; }
+.page-header-strip { margin-bottom: 18px !important; }
+.music-toggle { top: 44px !important; right: 12px !important; padding: 8px 12px !important; }
+#musicLabel { display: none; }
+.mascot-slot { display: none !important; }
+.hero-photo-wrap { width: 230px !important; height: 310px !important; flex: 0 0 310px !important; border-radius: 130px 130px 30px 30px !important; }
+.hero-photo { border-radius: 125px 125px 25px 25px !important; object-position: center 80% !important; }
+.birthday-badge { border-radius: 125px 125px 25px 25px !important; }
+.hero-title { font-size: 1.9rem !important; }
+.sparkle-row { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; margin-top: 18px !important; }
+.sparkle-box { font-size: .74rem !important; padding: 10px 4px !important; }
+.letter-text { font-size: 1.3rem !important; line-height: 1.7 !important; }
+.poem-text { font-size: 1.25rem !important; line-height: 1.75 !important; }
+.nav-bar { justify-content: center !important; }
+.nav-bar .btn { flex: 1 1 130px; }
+.gallery-grid { gap: 10px !important; }
+.balloon { width: 34px !important; height: 42px !important; }
+#balloon-layer { opacity: .6 !important; }
+</style>
+<script>
+(() => {
+  const set = (sel, text) => { const el = document.querySelector(sel); if (el) el.textContent = text; };
+  set('.edge-ribbon.top', '🎂 NİSA • 24.12 🎂');
+  set('.edge-ribbon.bottom', '🎈 Doğum günün kutlu olsun Nisa 🎈');
+  set('.hero-title', 'Doğum günün kutlu olsun Nisa');
+  set('#page-1 .mini-love', '🎂 24.12');
+  set('#page-2 .mini-love', '✨ Nisa için ✨');
+  set('#page-5 .mini-love', '🎉 24.12 🎉');
+  document.querySelectorAll('.sparkle-box')[1].textContent = '🎂 Nisa • 24.12';
+  document.querySelectorAll('.floating-heart').forEach(h => h.textContent = '✦');
+  document.querySelectorAll('.balloon').forEach((b, i) => b.style.left = (i % 2 ? 86 + Math.random() * 6 : Math.random() * 6) + '%');
+  const stage = document.getElementById('warningStage');
+  if (!stage.querySelector('img')) stage.insertAdjacentHTML('afterbegin', '<img src="uyari.jpg" alt="Dikkat" onerror="this.remove()">');
+})();
+</script>
