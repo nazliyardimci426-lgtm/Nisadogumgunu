@@ -623,3 +623,27 @@ if(n===3)metin.replaceChildren(...satir.map((s,i)=>{const d=el('<span class="diz
 for(let i=0;i<14;i++){const f=el('<i class="isik"></i>');f.style.cssText=`left:${Math.random()*95}%;top:${Math.random()*95}%;animation-delay:-${Math.random()*7}s`;document.body.append(f)}
 })();
 </script>
+<script>
+(()=>{
+const C='stroke="#140c0a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"';
+const cam=x=>`<path d="M${x-13} 57Q${x} 53 ${x+13} 57Q${x+13} 74 ${x} 74Q${x-13} 74 ${x-13} 57Z" fill="#3a241c" stroke="#140c0a" stroke-width="5.5"/><path d="M${x-13} 57Q${x} 53 ${x+13} 57Q${x+13} 74 ${x} 74Q${x-13} 74 ${x-13} 57Z" fill="none" stroke="#f6c945" stroke-width="3"/><path d="M${x-8} 62l7-4M${x-8} 68l12-8" stroke="#fff" stroke-width="1.6" opacity=".6"/>`;
+const av=`<g ${C}>
+<g class="bl"><path d="M55 228h12v34H55z" fill="#2b2a30"/><path d="M50 266q0-9 17-6v6z" fill="#17161a"/></g><g class="br"><path d="M73 228h12v34H73z" fill="#2b2a30"/><path d="M73 266v-6q17-3 17 6z" fill="#17161a"/></g>
+<path d="M36 116Q70 100 104 116L112 236Q70 248 28 236Z" fill="#6b4130"/><path d="M70 150V242M40 190h16M84 190h16" fill="none"/>
+<g class="kl"><path d="M40 118Q26 130 22 184L36 188Q42 156 50 136Z" fill="#7a4b37"/><circle cx="29" cy="193" r="7" fill="#f6c7a2"/></g><g class="kr"><path d="M100 118Q114 130 118 184L104 188Q98 156 90 136Z" fill="#7a4b37"/><circle cx="111" cy="193" r="7" fill="#f6c7a2"/></g>
+<path d="M70 4C36 4 22 30 25 64C27 92 24 112 40 120Q70 136 100 120C116 112 113 92 115 64C118 30 104 4 70 4Z" fill="#27262e"/>
+<path d="M70 26C48 26 38 42 38 62C38 86 56 104 70 104S102 86 102 62C102 42 92 26 70 26Z" fill="#f6c7a2"/>
+<path d="M38 62C36 34 52 24 70 24S104 34 102 62C96 42 84 36 70 36S44 42 38 62Z" fill="#17161c"/>
+<path d="M45 96Q70 118 96 96Q96 116 88 128L70 142L52 128Q44 116 45 96Z" fill="#27262e"/>
+<path d="M46 116L70 146L54 168L38 122ZM94 116L70 146L86 168L102 122Z" fill="#8a5640"/>
+<path d="M45 48Q56 41 66 47M74 47Q84 41 95 48" fill="none" stroke-width="3.5"/>
+<path d="M68 72q-1 7 4 7" fill="none" stroke-width="1.5"/>
+<g stroke="none" fill="#ee8d7c" opacity=".55"><ellipse cx="50" cy="81" rx="6" ry="3.5"/><ellipse cx="90" cy="81" rx="6" ry="3.5"/></g>
+<g class="agiz"><path d="M59 85Q71 90 83 83Q78 96 70 96Q62 95 59 85Z" fill="#c9544c"/></g><ellipse class="soyle" cx="71" cy="90" rx="6" ry="7" fill="#8a2f2c"/>
+<path d="M65 60q5-4 10 0M40 59l-3-3M100 59l3-3" fill="none" stroke="#f6c945" stroke-width="3"/>${cam(53)}${cam(87)}
+<g class="tut"><path d="M38 122Q26 156 34 182L56 182L54 170H46L52 136ZM102 122Q114 156 106 182L84 182L86 170H94L88 136Z" fill="#7a4b37"/><path d="M48 162q22-6 44 0v20q-22 6-44 0z" fill="#ea8ca6"/><path d="M62 160v-10M78 160v-10" stroke="#f6c945" stroke-width="4"/><path d="M62 138q5 6 0 9q-5-3 0-9ZM78 138q5 6 0 9q-5-3 0-9Z" fill="#ffb84d" stroke-width="1"/><ellipse cx="70" cy="185" rx="30" ry="5" fill="#fff4ea"/><circle cx="42" cy="183" r="6" fill="#f6c7a2"/><circle cx="98" cy="183" r="6" fill="#f6c7a2"/></g></g>`;
+document.querySelectorAll('svg.av').forEach(s=>s.innerHTML=av);
+const k=document.querySelector('.kilit-av');if(k)k.classList.add('poz');
+document.head.insertAdjacentHTML('beforeend','<style>.tut{display:none}.poz:not(.vur) .tut{display:inline}.poz:not(.vur) .kl,.poz:not(.vur) .kr{display:none}.kilit-av{width:160px!important;padding-top:6px!important}.av .goz{animation:none}</style>');
+})();
+</script>
