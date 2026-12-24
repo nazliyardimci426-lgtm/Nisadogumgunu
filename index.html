@@ -4,399 +4,196 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>İyi ki Doğdun Nisa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-dark: #140f13;
-      --bg-card: rgba(34, 24, 31, 0.78);
-      --gold: #e6c28b;
-      --rose: #f2a7b8;
-      --text-main: #f9f3f5;
-      --text-soft: #d7c7cd;
-      --border: rgba(230, 194, 139, 0.28);
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #2d1b25 0%, #140f13 55%, #0d090c 100%);
-      color: var(--text-main);
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #2d1b25, #140f13 65%);
+      color: #f9f3f5;
       min-height: 100vh;
-      overflow-x: hidden;
+      padding: 24px 16px 70px;
     }
-    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 42; }
-    #balloon-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 35; display: none; }
-    #balloon-layer.active { display: block; }
-    .balloon {
-      position: absolute; bottom: -140px; width: var(--size, 52px); height: calc(var(--size, 52px) * 1.24);
-      border-radius: 50% 50% 46% 46%;
-      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.55), var(--color, #f2a7b8) 45%, rgba(0,0,0,0.22) 100%);
-      box-shadow: inset -6px -10px 16px rgba(0,0,0,0.22), 0 10px 24px rgba(0,0,0,0.25);
-      opacity: 0.9; animation: riseBalloon var(--duration, 10s) linear var(--delay, 0s) infinite;
-    }
-    .balloon::after {
-      content: ""; position: absolute; bottom: -56px; left: 50%; width: 1.5px; height: 58px;
-      background: rgba(230, 194, 139, 0.55); transform: translateX(-50%);
-    }
-    @keyframes riseBalloon {
-      0% { transform: translateY(0) translateX(0) rotate(-3deg); opacity: 0; }
-      12% { opacity: 0.92; }
-      50% { transform: translateY(-55vh) translateX(var(--sway, 22px)) rotate(4deg); }
-      88% { opacity: 0.85; }
-      100% { transform: translateY(-120vh) translateX(calc(var(--sway, 22px) * -0.6)) rotate(-4deg); opacity: 0; }
-    }
-    .music-toggle {
-      position: fixed; top: 18px; right: 18px; z-index: 60;
-      background: rgba(26, 18, 24, 0.82); border: 1px solid var(--border); color: var(--gold);
-      padding: 10px 15px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; backdrop-filter: blur(10px); display: none; align-items: center; gap: 8px;
-    }
-    .lock-screen {
+    .lock {
       position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-      padding: 20px; z-index: 50; background: radial-gradient(circle at center, #2a1822 0%, #120c10 100%);
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      padding: 20px; background: #140f13; z-index: 20;
     }
-    .lock-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .lock-card {
-      width: 100%; max-width: 420px; background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 28px; padding: 36px 28px; text-align: center; backdrop-filter: blur(14px);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
-    }
-    .lock-card h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--gold); margin-bottom: 10px; }
-    .lock-card p { color: var(--text-soft); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.5; }
-    .pass-input {
-      width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);
-      background: rgba(15, 10, 14, 0.85); color: var(--text-main); font-size: 1.15rem;
-      text-align: center; letter-spacing: 3px; outline: none; margin-bottom: 14px;
-    }
-    .pass-input:focus { border-color: var(--rose); }
-    .error-msg { color: #ff8fa3; font-size: 0.88rem; min-height: 20px; margin-top: 8px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, #e6c28b, #f2a7b8); color: #1f1419; border: none;
-      padding: 13px 28px; border-radius: 999px; font-weight: 700; font-size: 0.96rem; cursor: pointer;
-    }
-    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--border); }
-    .app { display: none; padding: 36px 18px 80px; }
-    .app.active { display: block; }
-    .page { display: none; max-width: 960px; margin: 0 auto; animation: fadeUp 0.6s ease forwards; }
-    .page.active { display: block; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .lock.hide { display: none; }
     .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 30px;
-      padding: 40px 32px; backdrop-filter: blur(14px); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      width: 100%; max-width: 780px; margin: 0 auto;
+      background: rgba(34, 24, 31, 0.92);
+      border: 1px solid rgba(230, 194, 139, 0.35);
+      border-radius: 24px; padding: 28px 22px;
     }
-    .step-badge {
-      display: inline-block; color: var(--gold); border: 1px solid var(--border);
-      border-radius: 999px; padding: 5px 14px; font-size: 0.78rem; letter-spacing: 1.5px;
-      text-transform: uppercase; margin-bottom: 22px;
+    .lock .card { max-width: 400px; text-align: center; }
+    h1, h2 { color: #e6c28b; margin-bottom: 12px; }
+    p { color: #e8dce1; line-height: 1.7; margin-bottom: 18px; }
+    input {
+      width: 100%; padding: 13px; border-radius: 12px; border: 1px solid rgba(230, 194, 139, 0.4);
+      background: #0f0a0e; color: #fff; font-size: 1.1rem; text-align: center; margin-bottom: 12px;
     }
-    .hero-grid { display: flex; align-items: center; justify-content: space-between; gap: 36px; flex-wrap: wrap; }
-    .hero-text { flex: 1 1 360px; }
-    .hero-title {
-      font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4.5vw, 3.1rem);
-      line-height: 1.25; color: var(--gold); margin-bottom: 24px;
+    .btn {
+      background: linear-gradient(135deg, #e6c28b, #f2a7b8); color: #1f1419;
+      border: none; border-radius: 999px; padding: 12px 24px; font-weight: 700; cursor: pointer;
     }
-    .hero-photo-wrap {
-      flex: 0 0 270px; width: 270px; height: 270px; margin: 0 auto; position: relative; border-radius: 50%;
+    .btn-ghost {
+      background: transparent; color: #e6c28b; border: 1px solid rgba(230, 194, 139, 0.4);
+      border-radius: 999px; padding: 11px 20px; font-weight: 600; cursor: pointer;
     }
-    .hero-photo {
-      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 22%;
-      border: 4px solid rgba(230, 194, 139, 0.75); display: block;
+    .err { color: #ff8fa3; min-height: 20px; margin-top: 10px; font-size: 0.9rem; }
+    .app { display: none; }
+    .app.show { display: block; }
+    .page { display: none; }
+    .page.show { display: block; }
+    .hero-img {
+      width: 180px; height: 180px; border-radius: 50%; object-fit: cover;
+      border: 3px solid #e6c28b; display: block; margin: 18px auto;
     }
-    .hero-photo.is-hidden { display: none; }
-    .birthday-badge {
-      display: none; width: 100%; height: 100%; border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, rgba(242, 167, 184, 0.28), rgba(34, 24, 31, 0.96) 72%);
-      border: 3px solid rgba(230, 194, 139, 0.85); flex-direction: column; align-items: center;
-      justify-content: center; text-align: center; padding: 24px; gap: 6px;
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px; margin-top: 16px;
     }
-    .birthday-badge.active { display: flex; }
-    .birthday-badge .cake { font-size: 2.6rem; }
-    .birthday-badge .date { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--gold); letter-spacing: 2px; }
-    .birthday-badge .label { font-size: 0.86rem; color: var(--rose); font-weight: 600; }
-    .letter-text { font-family: 'Cormorant Garamond', serif; font-size: 1.48rem; line-height: 1.85; white-space: pre-line; margin-bottom: 28px; }
-    .note-box {
-      background: rgba(242, 167, 184, 0.08); border-left: 3px solid var(--rose); border-radius: 14px;
-      padding: 20px 22px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.32rem; color: var(--gold);
+    .gallery img {
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px;
+      border: 1px solid rgba(230, 194, 139, 0.3);
     }
-    .poem-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); margin-bottom: 20px; text-align: center; }
-    .poem-text { font-family: 'Cormorant Garamond', serif; font-size: 1.42rem; line-height: 1.9; white-space: pre-line; text-align: center; max-width: 720px; margin: 0 auto; }
-    .teaser-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.4; text-align: center; margin-bottom: 28px; }
-    .warning-box {
-      background: rgba(255, 196, 87, 0.14); border: 2px dashed #ffc457; border-radius: 20px;
-      padding: 24px 22px; text-align: center; color: #ffe3a8; font-size: 1.08rem; font-weight: 600; margin: 0 auto 30px; max-width: 680px;
-    }
-    .final-photo-wrap { text-align: center; margin-bottom: 36px; }
-    .final-photo { width: 100%; max-width: 440px; max-height: 540px; object-fit: cover; border-radius: 26px; border: 3px solid var(--gold); }
-    .gallery-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--gold); text-align: center; margin: 34px 0 8px; }
-    .gallery-sub { text-align: center; color: var(--text-soft); font-size: 0.92rem; margin-bottom: 22px; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-    .gallery-item { border-radius: 16px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 3 / 4; cursor: pointer; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
-    .center-actions { text-align: center; margin-top: 26px; }
-    .lightbox { position: fixed; inset: 0; background: rgba(8, 5, 8, 0.94); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 80; }
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 16px; border: 2px solid var(--gold); }
-    .lightbox-close { position: fixed; top: 20px; right: 24px; background: rgba(255,255,255,0.14); color: #fff; border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; }
-    @media (max-width: 720px) {
-      .card { padding: 28px 20px; }
-      .hero-grid { flex-direction: column-reverse; text-align: center; }
-      .hero-photo-wrap { width: 220px; height: 220px; flex: 0 0 220px; }
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    }
+    .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+    .top-bar { display: flex; justify-content: flex-end; max-width: 780px; margin: 0 auto 12px; }
   </style>
 </head>
 <body>
-  <div id="balloon-layer"></div>
-  <canvas id="confetti-canvas"></canvas>
-
-  <button id="musicBtn" class="music-toggle" onclick="toggleMusic()">
-    <span id="musicIcon">🔊</span> <span id="musicLabel">Müziği Durdur</span>
-  </button>
-
-  <div id="lockScreen" class="lock-screen">
-    <div class="lock-card">
+  <div id="lock" class="lock">
+    <div class="card">
       <h1>Özel Bir Gün</h1>
-      <p>Bu kapı yalnızca o özel tarihi bilenlere açılır. Devam etmek için tarihi gir.</p>
-      <input id="passInput" class="pass-input" type="text" placeholder="GG.AA" maxlength="5" onkeydown="if(event.key==='Enter')checkPassword()" />
-      <br />
-      <button class="btn" type="button" onclick="checkPassword()">Kapıyı Aç</button>
-      <div id="errorMsg" class="error-msg"></div>
+      <p>Devam etmek için tarihi gir.</p>
+      <input id="pass" type="text" placeholder="GG.AA" maxlength="5" />
+      <button id="unlockBtn" class="btn" type="button">Kapıyı Aç</button>
+      <div id="err" class="err"></div>
     </div>
   </div>
 
-  <main id="app" class="app">
-    <section id="page-1" class="page active">
-      <div class="card">
-        <span class="step-badge">1 / 5 • Başlangıç</span>
-        <div class="hero-grid">
-          <div class="hero-text">
-            <h1 class="hero-title">İYİKİ DOĞDUN NİSA VE İYİKİ TANIDIM SENİ</h1>
-            <button class="btn" onclick="goToPage(2)">Devam Et →</button>
-          </div>
-          <div class="hero-photo-wrap">
-            <img id="heroPhoto" src="giris.jpg" alt="Nisa" class="hero-photo" onerror="showBirthdayFallback()" />
-            <div id="birthdayFallback" class="birthday-badge">
-              <span class="cake">🎂</span>
-              <span class="date">24.12</span>
-              <span class="label">İyi ki Doğdun Nisa</span>
-            </div>
-          </div>
+  <div id="app" class="app">
+    <div class="top-bar">
+      <button id="musicBtn" class="btn-ghost" type="button">🔊 Müziği Durdur</button>
+    </div>
+
+    <section id="p1" class="page show">
+      <div class="card" style="text-align:center;">
+        <h2>İYİ Kİ DOĞDUN NİSA</h2>
+        <p>İyi ki tanıdım seni.</p>
+        <img src="giris.jpg" alt="Nisa" class="hero-img" onerror="this.style.display='none'" />
+        <div class="nav" style="justify-content:center;">
+          <button class="btn" type="button" onclick="go(2)">Devam Et →</button>
         </div>
       </div>
     </section>
 
-    <section id="page-2" class="page">
+    <section id="p2" class="page">
       <div class="card">
-        <span class="step-badge">2 / 5 • Sana Bir Mektup</span>
-        <div class="letter-text">Zaman geçip her şey değişse de senin yerin hep ayrı kaldı. Geriye dönüp baktığımda yaşadığım hiçbir andan pişman değilim; çünkü ben aradığım hazineyi sende bulmuştum, kalbimdeki tahtın kendisi sendin güzelim.
-Dostum, sırdaşım, yol arkadaşım sendin; beni güzel kalbinde bir çocuk gibi koruyup büyüten de sendin. Sadece bunları bilmek bile kendini ne kadar özel hissettirmeli... Sen her şeye rağmen mükemmel bir kadınsın.
-İyi ki doğdun, iyi ki yollarımız kesişmiş. Bu dünyada var olduğunu bilmek bile bana kalan en güzel his.</div>
-        <div class="note-box">Ruhuma bıraktığın o derin izi sana anlatabilmek için, ölümden yeni hayatlar çalıp gözlerine baka baka milyonlarca şiir fısıldamak isterdim sana... Bilirim ki yine eksik kalır bu şiir sana; ama görmek istersen, 3. sayfada.</div>
-        <div class="nav-bar">
-          <button class="btn btn-outline" onclick="goToPage(1)">← Geri</button>
-          <button class="btn" onclick="goToPage(3)">3. Sayfaya Geç →</button>
+        <h2>Sana Bir Mektup</h2>
+        <p>Zaman geçip her şey değişse de senin yerin hep ayrı kaldı. İyi ki doğdun, iyi ki yollarımız kesişmiş.</p>
+        <div class="nav">
+          <button class="btn-ghost" type="button" onclick="go(1)">← Geri</button>
+          <button class="btn" type="button" onclick="go(3)">3. Sayfa →</button>
         </div>
       </div>
     </section>
 
-    <section id="page-3" class="page">
+    <section id="p3" class="page">
       <div class="card">
-        <span class="step-badge">3 / 5 • Şiir</span>
-        <h2 class="poem-title">Sana...</h2>
-        <div class="poem-text">Bir gülüşü vardı,
-unuttuğunuz cümleleri hatırlatırdı.
-Gözleri vardı;
-siyah olduğuna aldanmayın, okyanus huzuru...
-Teni insandan öte,
-kudretten bahşedilmiş bir mühür;
-bir kez gördüğünde başka hiçbir yüzün silemediği.
-Öyle sıradan kokmazdı;
-bir bahar rüzgârı gibi,
-bir yanı serin,
-bir yanı sığınmak istediğin sıcak bir iklim taşırdı üzerinde.
-Yaklaştıkça insanın nefesini genişleten,
-uzaklaştıkça yokluğu hemen hissedilen
-bir iz bırakırdı havada.
-Zaman öyle hızlı akmazdı o zaman;
-yelkovan hep ağırdan yürürdü ona.
-Sanki bir dakika daha kalsın diye
-bütün saatler sözleşmiş gibi dururdu.
-Mevsimler şimdilerde olduğu gibi esip gürlemezdi;
-kış ağır ağır inerdi gökyüzüne,
-bahar acele etmeden ısıtırdı insanın üşüyen yanını.
-Çiçeklerin bir rengi, bir kokusu vardı aşina olmadığınız;
-sabah çiyini üstünde tutar,
-rüzgâr değmeden bile sokağın bütün havasını değiştirirdi.
-Her iki kelimenin başından belli olurdu
-cümlenin ona çıkacağı;
-başka bir şeyden söz açsam bile
-sesim dönüp dolaşıp yine onun adına varırdı.
-Bir sesi vardı,
-binlerce farklı mırıltıdan seçilirdi;
-rüzgârın uğultusuna da karışsa,
-yağmurun tıkırtısına da saklansa
-kulak hemen kendi aşina tınısını bulurdu.
-Akşam bir başka olurdu mesela;
-gökyüzü aceleyle kararmaz,
-günün son ışığı pencere camlarında biraz daha oyalanırdı. onunla her saniye, vadedilmiş cennetin kanıtıdır.
-Bir ömür beklemeye değer olanı bir kez yaşamışım;
-geriye kalan ne varsa bundan sonra
-sadece fazlasıdır.
-Evet… ve fazlasını istiyorum.
-İlk kez sevildim ve anlaşıldım,
-bir anne şefkatiyle uyutuldum.
-Aldatılmadım, yalan söylenmedi.
-İlk kez saklanmadan nefes aldım yanında,
-ilk kez kırılmadan sustum,
-korkmadan kapattım gözlerimi.
-Ne eksik sayıldım ne de yarım bırakıldım.</div>
-        <div class="nav-bar">
-          <button class="btn btn-outline" onclick="goToPage(2)">← Geri</button>
-          <button class="btn" onclick="goToPage(4)">4. Sayfaya Geç →</button>
+        <h2>Şiir</h2>
+        <p>Bir gülüşü vardı, unuttuğunuz cümleleri hatırlatırdı. Gözleri vardı; siyah olduğuna aldanmayın, okyanus huzuru.</p>
+        <div class="nav">
+          <button class="btn-ghost" type="button" onclick="go(2)">← Geri</button>
+          <button class="btn" type="button" onclick="go(4)">4. Sayfa →</button>
         </div>
       </div>
     </section>
 
-    <section id="page-4" class="page">
-      <div class="card">
-        <span class="step-badge">4 / 5 • Sürprizden Önce</span>
-        <h2 class="teaser-title">Gülüşüyle dünyayı güzelleştiren o en özel kadını görmeye hazır mısın? Unutma, sana gülmek çok yakışıyor.</h2>
-        <div class="warning-box">⚠️ Yüksek Güzellik Uyarısı! Gözlerinizin kamaşmaması için gözlüklerinizi takın, kalp veya kronik hastalığınız varsa ilaçlarınızı önceden alın!</div>
-        <div class="center-actions"><button class="btn" onclick="goToPage(5)">Hazırım, Sürprizi Aç ✨</button></div>
-        <div class="nav-bar" style="justify-content:center;"><button class="btn btn-outline" onclick="goToPage(3)">← Şiire Dön</button></div>
-      </div>
-    </section>
-
-    <section id="page-5" class="page">
-      <div class="card">
-        <span class="step-badge">5 / 5 • Sürpriz & Anılar</span>
-        <div class="final-photo-wrap"><img src="guldugu.jpg" alt="En Güzel Gülüş" class="final-photo" onerror="this.style.display='none'" /></div>
-        <h3 class="gallery-title">Unutulmaz Anılarımız (35 Kare)</h3>
-        <p class="gallery-sub">Herhangi bir fotoğrafa dokunarak büyütebilirsin.</p>
-        <div id="galleryGrid" class="gallery-grid"></div>
-        <div class="nav-bar">
-          <button class="btn btn-outline" onclick="goToPage(4)">← Geri</button>
-          <button class="btn" onclick="launchConfetti(180)">🎉 Tekrar Konfeti Patlat</button>
+    <section id="p4" class="page">
+      <div class="card" style="text-align:center;">
+        <h2>Sürprizden Önce</h2>
+        <p>Gülüşüyle dünyayı güzelleştiren o en özel kadını görmeye hazır mısın?</p>
+        <div class="nav" style="justify-content:center;">
+          <button class="btn-ghost" type="button" onclick="go(3)">← Geri</button>
+          <button class="btn" type="button" onclick="go(5)">Sürprizi Aç ✨</button>
         </div>
       </div>
     </section>
-  </main>
 
-  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">×</button>
-    <img id="lightboxImg" src="" alt="Anı" />
+    <section id="p5" class="page">
+      <div class="card">
+        <h2>Anılarımız</h2>
+        <img src="guldugu.jpg" alt="Gülüşü" style="width:100%;max-width:360px;border-radius:18px;display:block;margin:0 auto 18px;" onerror="this.style.display='none'" />
+        <div id="gallery" class="gallery"></div>
+        <div class="nav">
+          <button class="btn-ghost" type="button" onclick="go(4)">← Geri</button>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <audio id="audio-1" src="sarki1.mp3" loop preload="none"></audio>
-  <audio id="audio-2" src="sarki2.mp3" loop preload="none"></audio>
-  <audio id="audio-3" src="sarki3.mp3" loop preload="none"></audio>
-  <audio id="audio-4" src="sarki4.mp3" loop preload="none"></audio>
-  <audio id="audio-5" src="sarki5.mp3" loop preload="none"></audio>
+  <audio id="a1" src="sarki1.mp3" loop preload="none"></audio>
+  <audio id="a2" src="sarki2.mp3" loop preload="none"></audio>
+  <audio id="a3" src="sarki3.mp3" loop preload="none"></audio>
+  <audio id="a4" src="sarki4.mp3" loop preload="none"></audio>
+  <audio id="a5" src="sarki5.mp3" loop preload="none"></audio>
 
   <script>
-    const CORRECT_PASS = "24.12";
-    let isMusicMuted = false;
-    let currentPage = 1;
-    let galleryBuilt = false;
+    let muted = false;
+    let cur = 1;
+    let built = false;
 
-    function showBirthdayFallback() {
-      const img = document.getElementById("heroPhoto");
-      const badge = document.getElementById("birthdayFallback");
-      if (img) img.classList.add("is-hidden");
-      if (badge) badge.classList.add("active");
-    }
-
-    function checkPassword() {
-      const input = document.getElementById("passInput");
-      const err = document.getElementById("errorMsg");
-      const val = (input.value || "").trim().replace(",", ".");
-      if (val === CORRECT_PASS) {
-        err.textContent = "";
-        document.getElementById("lockScreen").classList.add("hidden");
-        document.getElementById("app").classList.add("active");
-        document.getElementById("musicBtn").style.display = "inline-flex";
-        createBalloons();
-        goToPage(1);
-        launchConfetti(140);
+    function unlock() {
+      const val = (document.getElementById("pass").value || "").trim().replace(",", ".");
+      if (val === "24.12") {
+        document.getElementById("err").textContent = "";
+        document.getElementById("lock").classList.add("hide");
+        document.getElementById("app").classList.add("show");
+        go(1);
       } else {
-        err.textContent = "Tarih eşleşmedi. İpucu: 24.12";
+        document.getElementById("err").textContent = "Şifre 24.12 olmalı.";
       }
     }
 
-    function goToPage(num) {
-      currentPage = num;
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      const target = document.getElementById("page-" + num);
-      if (target) target.classList.add("active");
-
-      const balloonLayer = document.getElementById("balloon-layer");
-      if (num === 1) balloonLayer.classList.add("active");
-      else balloonLayer.classList.remove("active");
-
-      if (num === 5 && !galleryBuilt) buildGallery();
-      playPageAudio(num);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function go(n) {
+      cur = n;
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("show"));
+      document.getElementById("p" + n).classList.add("show");
+      if (n === 5 && !built) {
+        const g = document.getElementById("gallery");
+        for (let i = 1; i <= 35; i++) {
+          const img = document.createElement("img");
+          img.src = "ani" + i + ".jpg";
+          img.alt = "Anı " + i;
+          img.loading = "lazy";
+          img.onerror = function () { this.style.display = "none"; };
+          g.appendChild(img);
+        }
+        built = true;
+      }
+      playAudio(n);
     }
 
-    function playPageAudio(num) {
+    function playAudio(n) {
       for (let i = 1; i <= 5; i++) {
-        const el = document.getElementById("audio-" + i);
+        const el = document.getElementById("a" + i);
         if (el) { el.pause(); el.currentTime = 0; }
       }
-      const active = document.getElementById("audio-" + num);
-      if (active && !isMusicMuted) {
-        active.play().catch(() => {});
-      }
+      const active = document.getElementById("a" + n);
+      if (active && !muted) active.play().catch(() => {});
     }
 
-    function toggleMusic() {
-      isMusicMuted = !isMusicMuted;
-      const icon = document.getElementById("musicIcon");
-      const label = document.getElementById("musicLabel");
-      if (isMusicMuted) {
-        icon.textContent = "🔇";
-        label.textContent = "Müziği Aç";
-        for (let i = 1; i <= 5; i++) {
-          const el = document.getElementById("audio-" + i);
-          if (el) el.pause();
-        }
+    document.getElementById("unlockBtn").addEventListener("click", unlock);
+    document.getElementById("pass").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+    document.getElementById("musicBtn").addEventListener("click", () => {
+      muted = !muted;
+      document.getElementById("musicBtn").textContent = muted ? "🔇 Müziği Aç" : "🔊 Müziği Durdur";
+      if (muted) {
+        for (let i = 1; i <= 5; i++) document.getElementById("a" + i).pause();
       } else {
-        icon.textContent = "🔊";
-        label.textContent = "Müziği Durdur";
-        playPageAudio(currentPage);
+        playAudio(cur);
       }
-    }
-
-    function buildGallery() {
-      const grid = document.getElementById("galleryGrid");
-      if (!grid) return;
-      grid.innerHTML = "";
-      for (let i = 1; i <= 35; i++) {
-        const item = document.createElement("div");
-        item.className = "gallery-item";
-        const img = document.createElement("img");
-        img.src = `ani${i}.jpg`;
-        img.alt = `Anı ${i}`;
-        img.loading = "lazy";
-        img.onerror = function () { this.parentElement.style.display = "none"; };
-        item.appendChild(img);
-        item.onclick = () => openLightbox(`ani${i}.jpg`);
-        grid.appendChild(item);
-      }
-      galleryBuilt = true;
-    }
-
-    function openLightbox(src) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightbox").classList.add("open");
-    }
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
-    function createBalloons() {
-      
+    });
+  </script>
+</body>
+</html>
