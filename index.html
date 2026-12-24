@@ -108,7 +108,7 @@
 
     .lock-screen {
       position: fixed; inset: 40px 0 42px; display: flex; align-items: center; justify-content: center;
-      padding: 14px; z-index: 65; overflow-y: auto;
+      padding: 18px; z-index: 65;
       background:
         radial-gradient(circle at 20% 20%, rgba(255,255,255,0.85), transparent 40%),
         radial-gradient(circle at 80% 80%, rgba(247,223,168,0.65), transparent 45%),
@@ -117,10 +117,10 @@
     }
     .lock-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .lock-card {
-      position: relative; z-index: 70; width: 100%; max-width: 430px; margin: auto;
+      position: relative; z-index: 70; width: 100%; max-width: 450px;
       background: linear-gradient(165deg, rgba(255,252,254,0.98), rgba(255,235,242,0.96));
       border: 3px solid #fff; outline: 2px solid rgba(184, 132, 70, 0.65);
-      border-radius: 34px; padding: 24px 20px 22px; text-align: center;
+      border-radius: 34px; padding: 30px 22px 26px; text-align: center;
       box-shadow: 0 28px 70px rgba(158, 66, 96, 0.28);
     }
     .lock-card.shake { animation: shakeCard 0.42s ease; }
@@ -132,46 +132,26 @@
     .crown-banner {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 999px;
       background: linear-gradient(135deg, #fff5d6, #ffd9e6); border: 1.5px solid rgba(184, 132, 70, 0.55);
-      color: var(--rose-deep); font-size: 0.78rem; font-weight: 800; margin-bottom: 8px;
+      color: var(--rose-deep); font-size: 0.78rem; font-weight: 800; margin-bottom: 10px;
     }
-    .lock-card h1 { font-family: 'Playfair Display', serif; font-size: 1.85rem; color: var(--rose-deep); margin-bottom: 6px; }
+    .lock-card h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--rose-deep); margin-bottom: 8px; }
     .lock-notes {
-      display: flex; flex-direction: column; gap: 5px; margin: 8px 0 14px;
-      font-size: 0.84rem; color: var(--text-soft); font-weight: 600;
+      display: flex; flex-direction: column; gap: 6px; margin: 10px 0 18px;
+      font-size: 0.86rem; color: var(--text-soft); font-weight: 600;
     }
     .lock-notes span {
       background: rgba(255, 255, 255, 0.82); border: 1px dashed var(--border);
-      border-radius: 12px; padding: 6px 10px;
+      border-radius: 12px; padding: 7px 12px;
     }
-
-    /* Kutusuz Şifre Göstergesi */
-    .pin-dots {
-      display: flex; justify-content: center; align-items: center; gap: 14px;
-      margin: 12px 0 16px; min-height: 36px;
+    .pass-input {
+      width: 100%; max-width: 260px; padding: 14px 18px; border-radius: 20px;
+      border: 2px solid rgba(184, 132, 70, 0.7); background: #fff;
+      color: var(--rose-deep); font-family: 'Playfair Display', serif;
+      font-size: 1.45rem; font-weight: 700; text-align: center; letter-spacing: 3px;
+      outline: none; margin-bottom: 14px;
     }
-    .pin-dot {
-      width: 28px; height: 28px; border-radius: 999px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700;
-      color: var(--rose-deep); border-bottom: 2.5px solid rgba(184, 132, 70, 0.75);
-      transition: transform 0.15s ease, color 0.15s ease;
-    }
-    .pin-dot.filled { transform: translateY(-2px); color: #b5174d; border-bottom-color: var(--rose-main); }
-
-    .keypad {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      max-width: 270px; margin: 0 auto 10px;
-    }
-    .key-btn {
-      height: 48px; border-radius: 16px; border: 1.5px solid var(--border);
-      background: #fff; color: var(--rose-deep); font-size: 1.15rem; font-weight: 800;
-      cursor: pointer; box-shadow: 0 4px 10px rgba(158, 66, 96, 0.1);
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-    .key-btn:active { transform: scale(0.94); background: #ffe4ed; }
-    .key-btn.action { font-size: 0.9rem; background: #fff0f5; }
-    .key-btn.ok { background: linear-gradient(135deg, #ff758f, #e6b873); color: #fff; border: none; }
-    .error-msg { color: #b5174d; font-size: 0.86rem; min-height: 20px; margin-top: 4px; font-weight: 700; }
+    .pass-input:focus { border-color: var(--rose-main); }
+    .error-msg { color: #b5174d; font-size: 0.88rem; min-height: 20px; margin-top: 8px; font-weight: 700; }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -256,89 +236,3 @@
       .hero-photo-wrap { width: 210px; height: 210px; flex: 0 0 210px; }
       .sparkle-row { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .mascot-slot { --m-size: 54px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="edge-ribbon top">👑 NİSA ♥ 24.12 ♥ PRENSES GÜNÜ 👑</div>
-  <div class="edge-ribbon bottom">💗 HER SAYFADA SEN ♥ KALBİMİN EN GÜZEL YERİ NİSA 💗</div>
-
-  <div id="heart-layer"></div>
-  <div id="balloon-layer"></div>
-  <canvas id="confetti-canvas"></canvas>
-
-  <div class="mascot-slot lock-only" style="top:52px; left:10px; --m-rot:-10deg; --m-delay:0s;" data-mascot></div>
-  <div class="mascot-slot lock-only" style="top:52px; right:10px; --m-rot:11deg; --m-delay:0.8s;" data-mascot></div>
-  <div class="mascot-slot lock-only" style="bottom:52px; left:10px; --m-rot:8deg; --m-delay:1.5s;" data-mascot></div>
-  <div class="mascot-slot lock-only" style="bottom:52px; right:10px; --m-rot:-9deg; --m-delay:2.2s;" data-mascot></div>
-
-  <button id="musicBtn" class="music-toggle" onclick="toggleMusic()">
-    <span id="musicIcon">🔊</span> <span id="musicLabel">Müziği Durdur</span>
-  </button>
-
-  <div id="lockScreen" class="lock-screen">
-    <div id="lockCard" class="lock-card">
-      <div class="crown-banner">✨👑 KRALİÇE KİLİDİ • NİSA ♥ 2412 👑✨</div>
-      <h1>Özel Gün Kapısı</h1>
-      <div class="lock-notes">
-        <span>💗 Bu kapı yalnızca Nisa'nın en özel gününü bilenlere açılır.</span>
-        <span>🎀 Tuşlara basarak 2412 gir.</span>
-      </div>
-      <div class="pin-dots" id="pinDots" aria-label="Girilen şifre">
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-        <span class="pin-dot"></span>
-      </div>
-      <div class="keypad" id="keypad">
-        <button class="key-btn" type="button" onclick="pressDigit('1')">1</button>
-        <button class="key-btn" type="button" onclick="pressDigit('2')">2</button>
-        <button class="key-btn" type="button" onclick="pressDigit('3')">3</button>
-        <button class="key-btn" type="button" onclick="pressDigit('4')">4</button>
-        <button class="key-btn" type="button" onclick="pressDigit('5')">5</button>
-        <button class="key-btn" type="button" onclick="pressDigit('6')">6</button>
-        <button class="key-btn" type="button" onclick="pressDigit('7')">7</button>
-        <button class="key-btn" type="button" onclick="pressDigit('8')">8</button>
-        <button class="key-btn" type="button" onclick="pressDigit('9')">9</button>
-        <button class="key-btn action" type="button" onclick="backspaceDigit()">Sil</button>
-        <button class="key-btn" type="button" onclick="pressDigit('0')">0</button>
-        <button class="key-btn ok" type="button" onclick="checkPassword()">Aç</button>
-      </div>
-      <div id="errorMsg" class="error-msg"></div>
-    </div>
-  </div>
-
-  <main id="app" class="app">
-    <section id="page-1" class="page active">
-      <div class="card">
-        <div class="page-header-strip">
-          <span class="step-badge">1 / 5 • Başlangıç</span>
-          <span class="mini-love">♥ Nisa'nın Günü ♥</span>
-        </div>
-        <div class="hero-grid">
-          <div class="hero-text">
-            <h1 class="hero-title">İYİKİ DOĞDUN NİSA VE İYİKİ TANIDIM SENİ</h1>
-            <p class="hero-sub">Bugün her yer toz pembe, her köşe ışıltılı; çünkü senin günün.</p>
-            <button class="btn" onclick="goToPage(2)">Sürprize Başla ✨</button>
-          </div>
-          <div class="hero-photo-wrap">
-            <img id="heroPhoto" src="giris.jpg" alt="Nisa" class="hero-photo" onerror="showBirthdayFallback()" />
-            <div id="birthdayFallback" class="birthday-badge">
-              <span class="cake">🎂</span>
-              <span class="date">24.12</span>
-              <span class="label">İyi ki Doğdun Nisa</span>
-            </div>
-          </div>
-        </div>
-        <div class="sparkle-row">
-          <div class="sparkle-box">🎀 Zarafet & Işıltı</div>
-          <div class="sparkle-box">💗 Nisa ♥ 24.12</div>
-          <div class="sparkle-box">🎈 Sonsuz Mutluluk</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="page-2" class="page">
-      <div class="card">
-        <div class="page-header-s
