@@ -143,15 +143,16 @@
       background: rgba(255, 255, 255, 0.78); border: 1px dashed var(--border);
       border-radius: 14px; padding: 7px 12px;
     }
-    .pass-input {
-      width: 100%; max-width: 260px; padding: 14px 18px; border-radius: 22px;
-      border: 2px solid rgba(184, 132, 70, 0.7); background: #fff;
+    .pin-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .pin-box {
+      width: 58px; height: 66px; border-radius: 20px;
+      border: 2px solid rgba(184, 132, 70, 0.65); background: #fff;
       color: var(--rose-deep); font-family: 'Playfair Display', serif;
-      font-size: 1.5rem; font-weight: 700; text-align: center; letter-spacing: 4px;
-      outline: none; margin-bottom: 16px;
+      font-size: 1.8rem; font-weight: 700; text-align: center; outline: none;
       box-shadow: inset 0 3px 10px rgba(217, 122, 150, 0.14);
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .pass-input:focus { border-color: var(--rose-main); box-shadow: 0 8px 18px rgba(217, 122, 150, 0.25); }
+    .pin-box:focus { border-color: var(--rose-main); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(217, 122, 150, 0.25); }
     .error-msg { color: #b5174d; font-size: 0.9rem; min-height: 22px; margin-top: 10px; font-weight: 700; }
 
     .btn {
@@ -238,6 +239,7 @@
       .sparkle-row { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .mascot-slot { --m-size: 62px; }
+      .pin-box { width: 52px; height: 60px; font-size: 1.55rem; }
     }
   </style>
 </head>
@@ -260,15 +262,19 @@
 
   <div id="lockScreen" class="lock-screen">
     <div id="lockCard" class="lock-card">
-      <div class="crown-banner">✨👑 KRALİÇE KİLİDİ • NİSA ♥ 24.12 👑✨</div>
+      <div class="crown-banner">✨👑 KRALİÇE KİLİDİ • NİSA ♥ 2412 👑✨</div>
       <h1>Özel Gün Kapısı</h1>
       <div class="lock-notes">
         <span>💗 Bu kapı yalnızca Nisa'nın en özel gününü bilenlere açılır.</span>
         <span>🕶️ İçeride aşırı güzellik ve bolca toz pembe ışıltı var.</span>
-        <span>🎀 Tarihi gir (24.12 veya 2412), balonlar ve kalpler senin için patlasın.</span>
+        <span>🎀 4 rakamı sırayla gir (2412), kutular kendiliğinden geçer.</span>
       </div>
-      <input id="passInput" class="pass-input" type="text" inputmode="decimal" placeholder="GG.AA" maxlength="6" onkeydown="if(event.key==='Enter')checkPassword()" />
-      <br />
+      <div class="pin-row" id="pinRow">
+        <input class="pin-box" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="1. rakam" />
+        <input class="pin-box" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="2. rakam" />
+        <input class="pin-box" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="3. rakam" />
+        <input class="pin-box" type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="1" aria-label="4. rakam" />
+      </div>
       <button class="btn" type="button" onclick="checkPassword()">Kapıyı Aç 👑✨</button>
       <div id="errorMsg" class="error-msg"></div>
     </div>
@@ -283,4 +289,36 @@
         </div>
         <div class="hero-grid">
           <div class="hero-text">
-            <h1 class="hero-title">İYİKİ DOĞDUN NİSA VE İYİKİ TANIDIM
+            <h1 class="hero-title">İYİKİ DOĞDUN NİSA VE İYİKİ TANIDIM SENİ</h1>
+            <p class="hero-sub">Bugün her yer toz pembe, her köşe ışıltılı; çünkü senin günün.</p>
+            <button class="btn" onclick="goToPage(2)">Sürprize Başla ✨</button>
+          </div>
+          <div class="hero-photo-wrap">
+            <img id="heroPhoto" src="giris.jpg" alt="Nisa" class="hero-photo" onerror="showBirthdayFallback()" />
+            <div id="birthdayFallback" class="birthday-badge">
+              <span class="cake">🎂</span>
+              <span class="date">24.12</span>
+              <span class="label">İyi ki Doğdun Nisa</span>
+            </div>
+          </div>
+        </div>
+        <div class="sparkle-row">
+          <div class="sparkle-box">🎀 Zarafet & Işıltı</div>
+          <div class="sparkle-box">💗 Nisa ♥ 24.12</div>
+          <div class="sparkle-box">🎈 Sonsuz Mutluluk</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-2" class="page">
+      <div class="card">
+        <div class="page-header-strip">
+          <span class="step-badge">2 / 5 • Sana Bir Mektup</span>
+          <span class="mini-love">♥ Kalbimden Nisa'ya ♥</span>
+        </div>
+        <div class="letter-text">Zaman geçip her şey değişse de senin yerin hep ayrı kaldı. Geriye dönüp baktığımda yaşadığım hiçbir andan pişman değilim; çünkü ben aradığım hazineyi sende bulmuştum, kalbimdeki tahtın kendisi sendin güzelim.
+Dostum, sırdaşım, yol arkadaşım sendin; beni güzel kalbinde bir çocuk gibi koruyup büyüten de sendin. Sadece bunları bilmek bile kendini ne kadar özel hissettirmeli... Sen her şeye rağmen mükemmel bir kadınsın.
+İyi ki doğdun, iyi ki yollarımız kesişmiş. Bu dünyada var olduğunu bilmek bile bana kalan en güzel his.</div>
+        <div class="note-box">Ruhuma bıraktığın o derin izi sana anlatabilmek için, ölümden yeni hayatlar çalıp gözlerine baka baka milyonlarca şiir fısıldamak isterdim sana... Bilirim ki yine eksik kalır bu şiir sana; ama görmek istersen, 3. sayfada.</div>
+        <div class="nav-bar">
+          <button class="btn btn-outline" onclick="goToPage(1)">← Geri<
